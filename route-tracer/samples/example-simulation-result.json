@@ -1,0 +1,26 @@
+{
+  "source": "cisco_packet_tracer_import",
+  "is_example": true,
+  "notes": "EXAMPLE SCHEMA ONLY - not a simulation result.",
+  "simulation_status": "completed",
+  "source_device": "PC1",
+  "destination_device": "Server1",
+  "connectivity": "success",
+  "hops": [
+    {
+      "device": "Router1",
+      "ip_address": "192.168.1.1",
+      "interface": "GigabitEthernet0/0"
+    },
+    {
+      "device": "Router2",
+      "ip_address": "10.0.0.2",
+      "interface": "GigabitEthernet0/1"
+    },
+    {
+      "device": "Router3",
+      "ip_address": "10.0.1.2",
+      "interface": "GigabitEthernet0/0"
+    }
+  ]
+}

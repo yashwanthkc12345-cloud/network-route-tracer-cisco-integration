@@ -1,0 +1,245 @@
+{
+  "name": "Example - three routers",
+  "devices": [
+    {
+      "id": "pc1",
+      "name": "PC1",
+      "type": "pc",
+      "model": "PC-PT",
+      "x": 70,
+      "y": 250,
+      "interfaces": [
+        {
+          "name": "FastEthernet0",
+          "ip": "192.168.1.10",
+          "mask": "255.255.255.0"
+        }
+      ],
+      "gateway": "192.168.1.1"
+    },
+    {
+      "id": "sw1",
+      "name": "Switch1",
+      "type": "l2switch",
+      "model": "2960-24TT",
+      "x": 190,
+      "y": 250,
+      "interfaces": [
+        {
+          "name": "FastEthernet0/1",
+          "mode": "access",
+          "description": "To PC1"
+        },
+        {
+          "name": "GigabitEthernet0/1",
+          "mode": "access",
+          "description": "To Router1"
+        }
+      ],
+      "gateway": "192.168.1.1",
+      "svis": [
+        {
+          "vlan": 1,
+          "ip": "192.168.1.2",
+          "mask": "255.255.255.0"
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "name": "Router1",
+      "type": "router",
+      "model": "2911",
+      "x": 310,
+      "y": 110,
+      "interfaces": [
+        {
+          "name": "GigabitEthernet0/0",
+          "ip": "192.168.1.1",
+          "mask": "255.255.255.0",
+          "description": "LAN of PC1"
+        },
+        {
+          "name": "GigabitEthernet0/1",
+          "ip": "10.0.0.1",
+          "mask": "255.255.255.252",
+          "description": "To Router2"
+        }
+      ],
+      "ospf": {
+        "enabled": true,
+        "process_id": 1,
+        "router_id": "1.1.1.1",
+        "area": 0
+      }
+    },
+    {
+      "id": "r2",
+      "name": "Router2",
+      "type": "router",
+      "model": "2911",
+      "x": 430,
+      "y": 110,
+      "interfaces": [
+        {
+          "name": "GigabitEthernet0/1",
+          "ip": "10.0.0.2",
+          "mask": "255.255.255.252",
+          "description": "To Router1"
+        },
+        {
+          "name": "GigabitEthernet0/0",
+          "ip": "10.0.1.1",
+          "mask": "255.255.255.252",
+          "description": "To Router3"
+        }
+      ],
+      "ospf": {
+        "enabled": true,
+        "process_id": 1,
+        "router_id": "2.2.2.2",
+        "area": 0
+      }
+    },
+    {
+      "id": "r3",
+      "name": "Router3",
+      "type": "router",
+      "model": "2911",
+      "x": 550,
+      "y": 110,
+      "interfaces": [
+        {
+          "name": "GigabitEthernet0/0",
+          "ip": "10.0.1.2",
+          "mask": "255.255.255.252",
+          "description": "To Router2"
+        },
+        {
+          "name": "GigabitEthernet0/1",
+          "ip": "192.168.2.1",
+          "mask": "255.255.255.0",
+          "description": "LAN of Server1"
+        }
+      ],
+      "ospf": {
+        "enabled": true,
+        "process_id": 1,
+        "router_id": "3.3.3.3",
+        "area": 0
+      }
+    },
+    {
+      "id": "sw2",
+      "name": "Switch2",
+      "type": "l2switch",
+      "model": "2960-24TT",
+      "x": 670,
+      "y": 250,
+      "interfaces": [
+        {
+          "name": "GigabitEthernet0/1",
+          "mode": "access",
+          "description": "To Router3"
+        },
+        {
+          "name": "FastEthernet0/1",
+          "mode": "access",
+          "description": "To Server1"
+        }
+      ],
+      "gateway": "192.168.2.1",
+      "svis": [
+        {
+          "vlan": 1,
+          "ip": "192.168.2.2",
+          "mask": "255.255.255.0"
+        }
+      ]
+    },
+    {
+      "id": "srv1",
+      "name": "Server1",
+      "type": "server",
+      "model": "Server-PT",
+      "x": 790,
+      "y": 250,
+      "interfaces": [
+        {
+          "name": "FastEthernet0",
+          "ip": "192.168.2.10",
+          "mask": "255.255.255.0"
+        }
+      ],
+      "gateway": "192.168.2.1"
+    }
+  ],
+  "links": [
+    {
+      "id": "l1",
+      "a": {
+        "device": "pc1",
+        "interface": "FastEthernet0"
+      },
+      "b": {
+        "device": "sw1",
+        "interface": "FastEthernet0/1"
+      }
+    },
+    {
+      "id": "l2",
+      "a": {
+        "device": "sw1",
+        "interface": "GigabitEthernet0/1"
+      },
+      "b": {
+        "device": "r1",
+        "interface": "GigabitEthernet0/0"
+      }
+    },
+    {
+      "id": "l3",
+      "a": {
+        "device": "r1",
+        "interface": "GigabitEthernet0/1"
+      },
+      "b": {
+        "device": "r2",
+        "interface": "GigabitEthernet0/1"
+      }
+    },
+    {
+      "id": "l4",
+      "a": {
+        "device": "r2",
+        "interface": "GigabitEthernet0/0"
+      },
+      "b": {
+        "device": "r3",
+        "interface": "GigabitEthernet0/0"
+      }
+    },
+    {
+      "id": "l5",
+      "a": {
+        "device": "r3",
+        "interface": "GigabitEthernet0/1"
+      },
+      "b": {
+        "device": "sw2",
+        "interface": "GigabitEthernet0/1"
+      }
+    },
+    {
+      "id": "l6",
+      "a": {
+        "device": "sw2",
+        "interface": "FastEthernet0/1"
+      },
+      "b": {
+        "device": "srv1",
+        "interface": "FastEthernet0"
+      }
+    }
+  ]
+}

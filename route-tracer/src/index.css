@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --base: 3 7 18; --panel: 15 23 46; --ink: 230 237 250; --muted: 146 160 190; --line: 90 115 175; color-scheme: dark; }
+:root.light { --base: 238 242 250; --panel: 255 255 255; --ink: 15 23 42; --muted: 79 92 117; --line: 120 140 185; color-scheme: light; }
+
+body {
+  @apply bg-base text-ink antialiased;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background-image: radial-gradient(circle at 15% 0%, rgb(59 130 246 / 0.16), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgb(168 85 247 / 0.14), transparent 40%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line/25 bg-panel/60 p-5 shadow-lg shadow-black/10 backdrop-blur-xl; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line/30 bg-panel/70 px-4 py-2 text-sm font-medium transition hover:border-cyan-400/60 hover:-translate-y-px disabled:pointer-events-none disabled:opacity-40; }
+  .btn-primary { @apply border-transparent bg-gradient-to-r from-blue-600 to-purple-600 text-white; }
+  .icon-btn { @apply inline-flex rounded-lg p-2 text-muted transition hover:bg-line/15 hover:text-ink; }
+  .input { @apply w-full rounded-xl border border-line/30 bg-base/60 px-3 py-2 text-sm outline-none focus:border-cyan-400; }
+  .label { @apply mb-1 block text-xs font-medium text-muted; }
+}
+
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+.fade-in { animation: fade 0.35s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+
+.link { position: relative; width: 2px; height: 32px; background: rgb(var(--line) / 0.35); flex: none; }
+.link::after { content: ''; position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 9px; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; animation: down 1.4s linear infinite; }
+.link.idle::after { display: none; }
+@keyframes down { to { top: calc(100% - 8px); } }
+@media (min-width: 1280px) {
+  .link { width: 36px; height: 2px; }
+  .link::after { left: 0; top: -3px; animation-name: across; }
+  @keyframes across { to { left: calc(100% - 8px); } }
+}
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
